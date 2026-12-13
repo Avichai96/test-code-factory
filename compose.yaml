@@ -1,0 +1,13 @@
+# The app and the services its clients talk to: uv run local-run --build
+# `fastforge add postgres|mongo|dynamodb|redis|s3|sqs|traces` adds each client's services here and points the
+# app at them. Set APP_PORT, POSTGRES_PORT, MONGO_PORT, REDIS_PORT, FLOCI_PORT, TASKIQ_ADMIN_PORT, ASPIRE_PORT or
+# OTEL_PORT to publish a service on another host port.
+services:
+  app:
+    build: .
+    # The local settings and secrets, with hosts and ports below swapped for the services here.
+    env_file:
+      - environment/local/local.config.env
+      - environment/local/local.secret.env
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"

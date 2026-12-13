@@ -1,0 +1,52 @@
+"""Routes for the text module; fastforge mounts each service router here."""
+
+from fastapi import APIRouter
+from pydantic import BaseModel, Field
+
+from app.modules.text.tools import TextTools
+
+# fastforge:imports
+
+router = APIRouter(prefix="/text")
+
+
+class TextIn(BaseModel):
+    """The text a route works on."""
+
+    text: str = Field(max_length=10_000)
+
+
+class SlugOut(BaseModel):
+    """The URL-safe form of the text."""
+
+    slug: str
+
+
+class CountOut(BaseModel):
+    """How many words the text holds."""
+
+    words: int
+
+
+class PalindromeOut(BaseModel):
+    """Whether the text reads the same both ways."""
+
+    palindrome: bool
+
+
+@router.post("/slug")
+def slug(body: TextIn) -> SlugOut:
+    return SlugOut(slug=TextTools.slugify(body.text))
+
+
+@router.post("/word-count")
+def word_count(body: TextIn) -> CountOut:
+    return CountOut(words=TextTools.word_count(body.text))
+
+
+@router.post("/palindrome")
+def palindrome(body: TextIn) -> PalindromeOut:
+    return PalindromeOut(palindrome=TextTools.is_palindrome(body.text))
+
+
+# fastforge:routers
