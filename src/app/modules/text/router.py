@@ -1,6 +1,8 @@
 """Routes for the text module; fastforge mounts each service router here."""
 
-from fastapi import APIRouter
+from typing import Annotated
+
+from fastapi import APIRouter, Query
 from pydantic import BaseModel, Field
 
 from app.modules.text.tools import TextTools
@@ -40,6 +42,12 @@ class ReverseOut(BaseModel):
     text: str
 
 
+class UpperOut(BaseModel):
+    """The text in upper case."""
+
+    text: str
+
+
 @router.post("/slug")
 def slug(body: TextIn) -> SlugOut:
     return SlugOut(slug=TextTools.slugify(body.text))
@@ -58,6 +66,11 @@ def palindrome(body: TextIn) -> PalindromeOut:
 @router.post("/reverse")
 def reverse(body: TextIn) -> ReverseOut:
     return ReverseOut(text=TextTools.reverse(body.text))
+
+
+@router.get("/upper")
+def upper(text: Annotated[str, Query(max_length=10_000)]) -> UpperOut:
+    return UpperOut(text=TextTools.upper(text))
 
 
 # fastforge:routers
