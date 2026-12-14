@@ -47,5 +47,36 @@ def test_reverse_missing_text() -> None:
     assert response.status_code == 422
 
 
+def test_stats() -> None:
+    response = client.get("/text/stats", params={"text": "Hello World"})
+    assert response.status_code == 200
+    assert response.json() == {"words": 2, "characters": 11, "lines": 1}
+
+
+def test_stats_empty() -> None:
+    response = client.get("/text/stats", params={"text": ""})
+    assert response.status_code == 200
+    assert response.json() == {"words": 0, "characters": 0, "lines": 0}
+
+
+def test_stats_hebrew() -> None:
+    response = client.get("/text/stats", params={"text": "שלום עולם"})
+    assert response.status_code == 200
+    assert response.json() == {"words": 2, "characters": 9, "lines": 1}
+
+
+def test_stats_multiline() -> None:
+    response = client.get(
+        "/text/stats", params={"text": "one two\nthree\nfour five six"}
+    )
+    assert response.status_code == 200
+    assert response.json() == {"words": 6, "characters": 27, "lines": 3}
+
+
+def test_stats_missing_text() -> None:
+    response = client.get("/text/stats")
+    assert response.status_code == 422
+
+
 def test_health() -> None:
     assert client.get("/health").json() == {"status": "ok"}
