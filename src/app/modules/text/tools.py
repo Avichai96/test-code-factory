@@ -25,3 +25,8 @@ class TextTools:
     @staticmethod
     def reverse(text: str) -> str:
         return text[::-1]
+
+    @staticmethod
+    def stats(text: str) -> tuple[int, int, int]:
+        """Return the whitespace-separated words, characters and lines of the text."""
+        return len(text.split()), len(text), len(text.splitlines())

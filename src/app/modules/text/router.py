@@ -1,6 +1,8 @@
 """Routes for the text module; fastforge mounts each service router here."""
 
-from fastapi import APIRouter
+from typing import Annotated
+
+from fastapi import APIRouter, Query
 from pydantic import BaseModel, Field
 
 from app.modules.text.tools import TextTools
@@ -40,6 +42,14 @@ class ReverseOut(BaseModel):
     text: str
 
 
+class StatsOut(BaseModel):
+    """How many words, characters and lines the text holds."""
+
+    words: int
+    characters: int
+    lines: int
+
+
 @router.post("/slug")
 def slug(body: TextIn) -> SlugOut:
     return SlugOut(slug=TextTools.slugify(body.text))
@@ -58,6 +68,12 @@ def palindrome(body: TextIn) -> PalindromeOut:
 @router.post("/reverse")
 def reverse(body: TextIn) -> ReverseOut:
     return ReverseOut(text=TextTools.reverse(body.text))
+
+
+@router.get("/stats")
+def stats(text: Annotated[str, Query(max_length=10_000)]) -> StatsOut:
+    words, characters, lines = TextTools.stats(text)
+    return StatsOut(words=words, characters=characters, lines=lines)
 
 
 # fastforge:routers
