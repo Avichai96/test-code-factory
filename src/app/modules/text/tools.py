@@ -29,3 +29,8 @@ class TextTools:
     @staticmethod
     def upper(text: str) -> str:
         return text.upper()
+
+
+    def stats(text: str) -> tuple[int, int, int]:
+        """Return the whitespace-separated words, characters and lines of the text."""
+        return len(text.split()), len(text), len(text.splitlines())

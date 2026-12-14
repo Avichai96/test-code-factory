@@ -48,6 +48,14 @@ class UpperOut(BaseModel):
     text: str
 
 
+class StatsOut(BaseModel):
+    """How many words, characters and lines the text holds."""
+
+    words: int
+    characters: int
+    lines: int
+
+
 @router.post("/slug")
 def slug(body: TextIn) -> SlugOut:
     return SlugOut(slug=TextTools.slugify(body.text))
@@ -71,6 +79,12 @@ def reverse(body: TextIn) -> ReverseOut:
 @router.get("/upper")
 def upper(text: Annotated[str, Query(max_length=10_000)]) -> UpperOut:
     return UpperOut(text=TextTools.upper(text))
+
+
+@router.get("/stats")
+def stats(text: Annotated[str, Query(max_length=10_000)]) -> StatsOut:
+    words, characters, lines = TextTools.stats(text)
+    return StatsOut(words=words, characters=characters, lines=lines)
 
 
 # fastforge:routers
