@@ -24,5 +24,28 @@ def test_palindrome() -> None:
     assert response.json() == {"palindrome": True}
 
 
+def test_reverse() -> None:
+    response = client.post("/text/reverse", json={"text": "hello"})
+    assert response.status_code == 200
+    assert response.json() == {"text": "olleh"}
+
+
+def test_reverse_empty() -> None:
+    response = client.post("/text/reverse", json={"text": ""})
+    assert response.status_code == 200
+    assert response.json() == {"text": ""}
+
+
+def test_reverse_unicode() -> None:
+    response = client.post("/text/reverse", json={"text": "שלום ä"})
+    assert response.status_code == 200
+    assert response.json() == {"text": "ä םולש"}
+
+
+def test_reverse_missing_text() -> None:
+    response = client.post("/text/reverse", json={})
+    assert response.status_code == 422
+
+
 def test_health() -> None:
     assert client.get("/health").json() == {"status": "ok"}

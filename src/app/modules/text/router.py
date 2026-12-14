@@ -34,6 +34,12 @@ class PalindromeOut(BaseModel):
     palindrome: bool
 
 
+class ReverseOut(BaseModel):
+    """The text with its characters in reverse order."""
+
+    text: str
+
+
 @router.post("/slug")
 def slug(body: TextIn) -> SlugOut:
     return SlugOut(slug=TextTools.slugify(body.text))
@@ -47,6 +53,11 @@ def word_count(body: TextIn) -> CountOut:
 @router.post("/palindrome")
 def palindrome(body: TextIn) -> PalindromeOut:
     return PalindromeOut(palindrome=TextTools.is_palindrome(body.text))
+
+
+@router.post("/reverse")
+def reverse(body: TextIn) -> ReverseOut:
+    return ReverseOut(text=TextTools.reverse(body.text))
 
 
 # fastforge:routers

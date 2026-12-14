@@ -21,3 +21,7 @@ class TextTools:
     def is_palindrome(text: str) -> bool:
         letters = [char for char in text.lower() if char.isalnum()]
         return letters == letters[::-1]
+
+    @staticmethod
+    def reverse(text: str) -> str:
+        return text[::-1]
