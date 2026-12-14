@@ -61,6 +61,24 @@ def test_upper_empty() -> None:
 
 def test_upper_missing_text() -> None:
     response = client.get("/text/upper")
+    assert response.status_code == 422
+
+
+def test_lower() -> None:
+    response = client.get("/text/lower", params={"text": "HeLLo"})
+    assert response.status_code == 200
+    assert response.json() == {"text": "hello"}
+
+
+def test_lower_empty() -> None:
+    response = client.get("/text/lower", params={"text": ""})
+    assert response.status_code == 200
+    assert response.json() == {"text": ""}
+
+
+def test_lower_missing_text() -> None:
+    response = client.get("/text/lower")
+    assert response.status_code == 422
 
 
 def test_stats() -> None:

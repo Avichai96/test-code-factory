@@ -48,6 +48,12 @@ class UpperOut(BaseModel):
     text: str
 
 
+class LowerOut(BaseModel):
+    """The text in lower case."""
+
+    text: str
+
+
 class StatsOut(BaseModel):
     """How many words, characters and lines the text holds."""
 
@@ -79,6 +85,11 @@ def reverse(body: TextIn) -> ReverseOut:
 @router.get("/upper")
 def upper(text: Annotated[str, Query(max_length=10_000)]) -> UpperOut:
     return UpperOut(text=TextTools.upper(text))
+
+
+@router.get("/lower")
+def lower(text: Annotated[str, Query(max_length=10_000)]) -> LowerOut:
+    return LowerOut(text=TextTools.lower(text))
 
 
 @router.get("/stats")
