@@ -42,6 +42,12 @@ class ReverseOut(BaseModel):
     text: str
 
 
+class UpperOut(BaseModel):
+    """The text in upper case."""
+
+    text: str
+
+
 class StatsOut(BaseModel):
     """How many words, characters and lines the text holds."""
 
@@ -68,6 +74,11 @@ def palindrome(body: TextIn) -> PalindromeOut:
 @router.post("/reverse")
 def reverse(body: TextIn) -> ReverseOut:
     return ReverseOut(text=TextTools.reverse(body.text))
+
+
+@router.get("/upper")
+def upper(text: Annotated[str, Query(max_length=10_000)]) -> UpperOut:
+    return UpperOut(text=TextTools.upper(text))
 
 
 @router.get("/stats")

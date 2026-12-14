@@ -47,6 +47,22 @@ def test_reverse_missing_text() -> None:
     assert response.status_code == 422
 
 
+def test_upper() -> None:
+    response = client.get("/text/upper", params={"text": "hello"})
+    assert response.status_code == 200
+    assert response.json() == {"text": "HELLO"}
+
+
+def test_upper_empty() -> None:
+    response = client.get("/text/upper", params={"text": ""})
+    assert response.status_code == 200
+    assert response.json() == {"text": ""}
+
+
+def test_upper_missing_text() -> None:
+    response = client.get("/text/upper")
+
+
 def test_stats() -> None:
     response = client.get("/text/stats", params={"text": "Hello World"})
     assert response.status_code == 200
